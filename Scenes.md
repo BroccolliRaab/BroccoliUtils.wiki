@@ -12,11 +12,13 @@ First you need to construct a new scene:
 Methods of an instance of scene:
 
 
-``scene:renderTo(funct, id)``
+``scene:renderTo(funct, id, objTable)``
 
 ``funct`` is the function that be ran to render the obj
 
 ``id`` is the unique identifier of the object. This can be any value.
+
+``objTable`` A table of details about what it being rendered. Can be referenced later by ``scenes[id].obj`` Can almost always be left nil. Used internally by the GUI library
 
 
 ``scene:removeObject(id)``
@@ -28,9 +30,11 @@ Removes the object with the ``id`` from ``scene``
 
 Sets ``scene`` as the current scene and displays it
 
+
 ``scene:setCurrentGui()``
 
 Sets the GUI ``scene`` as the current GUI and displays. GUI is an subtype of scene, this shouldn't be used with scenes that are not GUIs.
+
 
 ``scene:addFunct(funct, event)``
 
@@ -39,21 +43,28 @@ Sets ``funct`` to be what is called when ``event`` is pumped into the event queu
 ***
 Functions of the scene library:
 
+
 ``scenes.setCurrentScene(scene)``
 
 Sets ``scene`` as the current scene and displays it. Same as ``scene:setCurrent()``
+
 
 ``scenes.setGuiScene(guiscene)``
 
 Sets ``guiscene`` as the current GUI scene and displays it. Same as ``scene:setCurrentGui()``
 
+
 ``scenes.removeGui()`` 
 
 Removes the current GUI.
 
+
 ``scenes.renderTo(scene, funct, id)``
 
 Renders ``funct`` to ``scene`` with the unique identifier ``id``. Same as ``scene:renderTo(funct, id)``
+
+``objTable`` A table of details about what it being rendered. Can be referenced later by ``scenes[id].obj`` Can almost always be left nil. Used internally by the GUI library
+
 
 ``scenes.drawCurrentScene()``
 
